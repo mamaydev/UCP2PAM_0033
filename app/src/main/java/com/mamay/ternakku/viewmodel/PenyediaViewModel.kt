@@ -1,6 +1,7 @@
 package com.mamay.ternakku.viewmodel
 
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -16,6 +17,15 @@ object PenyediaViewModel {
             AuthViewModel(
                 repositoryAuth = aplikasi.container.repositoryAuth,
                 sesiRepository = aplikasi.container.sesiRepository
+            )
+        }
+        initializer {
+            HomeViewModel(aplikasiTernak().container.repositoryHewan)
+        }
+        initializer {
+            DetailViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                repositoryHewan = aplikasiTernak().container.repositoryHewan
             )
         }
     }
