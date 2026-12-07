@@ -1,5 +1,8 @@
 const HewanService = require('../services/hewan.service');
 
+const statusError = (err) =>
+  err && err.message === 'Hewan tidak ditemukan' ? 404 : 400;
+
 exports.getMany = async (req, res) => {
   try {
     const data = await HewanService.getAll();
@@ -32,7 +35,7 @@ exports.update = async (req, res) => {
     const data = await HewanService.update(req.params.id, req.body);
     res.json({ success: true, message: 'Update berhasil', data });
   } catch (err) {
-    res.status(400).json({ success: false, message: err.message });
+    res.status(statusError(err)).json({ success: false, message: err.message });
   }
 };
 
@@ -41,6 +44,6 @@ exports.remove = async (req, res) => {
     const result = await HewanService.delete(req.params.id);
     res.json({ success: true, ...result });
   } catch (err) {
-    res.status(400).json({ success: false, message: err.message });
+    res.status(statusError(err)).json({ success: false, message: err.message });
   }
 };
