@@ -42,9 +42,15 @@ app.use((err, req, res, next) => {
   res.status(500).json({ success: false, message: 'Terjadi kesalahan pada server' });
 });
 
-connectDB();
+const mulai = async () => {
+  // Tunggu koneksi + sync tabel selesai sebelum menerima request,
+  // sehingga seed dan healthcheck tidak berjalan terlalu cepat.
+  await connectDB();
 
-const PORT = process.env.PORT;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+  const PORT = process.env.PORT;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+};
+
+mulai();

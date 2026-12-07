@@ -1,0 +1,54 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:?DB_NAME belum diisi}
+      MYSQL_USER: ${DB_USER:?DB_USER belum diisi}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD belum diisi}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD belum diisi}
+    volumes:
+      - ternakku-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    build: .
+    environment:
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: db
+      DB_PORT: 3306
+      PORT: 3000
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET belum diisi}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  seed:
+    build: .
+    command: ["node", "scripts/seed.js"]
+    environment:
+      API_BASE_URL: http://api:3000/api/v1
+      SEED_EMAIL: ${SEED_EMAIL:-demo@ternakku.local}
+      SEED_USERNAME: ${SEED_USERNAME:-demoternak}
+      SEED_PASSWORD: ${SEED_PASSWORD:-DemoTernak123}
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  ternakku-db:
