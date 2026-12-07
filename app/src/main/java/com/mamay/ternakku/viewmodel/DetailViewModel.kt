@@ -10,6 +10,7 @@ import com.mamay.ternakku.core.Hasil
 import com.mamay.ternakku.modeldata.Hewan
 import com.mamay.ternakku.repositori.RepositoryHewan
 import com.mamay.ternakku.uicontroller.route.DestinasiDetail
+import com.mamay.ternakku.viewmodel.state.StatusAksi
 import com.mamay.ternakku.viewmodel.state.StatusUi
 import kotlinx.coroutines.launch
 
@@ -25,6 +26,9 @@ class DetailViewModel(
     var status by mutableStateOf<StatusUi<Hewan>>(StatusUi.Loading)
         private set
 
+    var statusHapus by mutableStateOf<StatusAksi>(StatusAksi.Idle)
+        private set
+
     init {
         muat()
     }
@@ -35,6 +39,17 @@ class DetailViewModel(
             status = when (val hasil = repositoryHewan.getSatu(idHewan)) {
                 is Hasil.Sukses -> StatusUi.Success(hasil.data)
                 is Hasil.Gagal -> StatusUi.Error(hasil.jenis, hasil.pesanServer)
+            }
+        }
+    }
+
+    fun hapus() {
+        if (statusHapus is StatusAksi.Memproses) return
+        viewModelScope.launch {
+            statusHapus = StatusAksi.Memproses
+            statusHapus = when (val hasil = repositoryHewan.hapus(idHewan)) {
+                is Hasil.Sukses -> StatusAksi.Sukses
+                is Hasil.Gagal -> StatusAksi.Gagal(hasil.jenis, hasil.pesanServer)
             }
         }
     }
