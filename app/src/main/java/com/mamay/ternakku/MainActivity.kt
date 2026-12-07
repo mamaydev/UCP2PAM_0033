@@ -29,16 +29,27 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.core.content.ContextCompat
+import com.mamay.ternakku.uicontroller.route.DestinasiHome
+import com.mamay.ternakku.uicontroller.route.DestinasiLogin
+import com.mamay.ternakku.uicontroller.route.PetaNavigasi
 import com.mamay.ternakku.ui.theme.TernakKuTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val aplikasi = applicationContext as TernakKuApp
+        val mulai = if (aplikasi.container.sesiRepository.ambilToken() != null) {
+            DestinasiHome.route
+        } else {
+            DestinasiLogin.route
+        }
+
         setContent {
             TernakKuTheme {
                 GerbangJaringanLokal {
-                    LayarAwal()
+                    PetaNavigasi(mulai = mulai)
                 }
             }
         }
@@ -82,7 +93,10 @@ private fun GerbangJaringanLokal(content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_large)),
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large), Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.spacing_large),
+            Alignment.CenterVertically
+        ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -93,18 +107,5 @@ private fun GerbangJaringanLokal(content: @Composable () -> Unit) {
         Button(onClick = { pemintaIzin.launch(Manifest.permission.ACCESS_LOCAL_NETWORK) }) {
             Text(text = stringResource(R.string.action_beri_izin))
         }
-    }
-}
-
-@Composable
-private fun LayarAwal(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(dimensionResource(R.dimen.padding_large)),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(text = stringResource(R.string.app_name))
     }
 }
