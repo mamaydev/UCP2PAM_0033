@@ -14,6 +14,29 @@
     <string name="action_tampilkan_password">Tampilkan password</string>
     <string name="action_sembunyikan_password">Sembunyikan password</string>
 
+    <!-- Daftar & detail -->
+    <string name="judul_detail_hewan">Detail Hewan</string>
+    <string name="placeholder_cari">Cari nama atau jenis</string>
+    <string name="label_nama">Nama</string>
+    <string name="label_jenis">Jenis</string>
+    <string name="label_tanggal_lahir">Tanggal Lahir</string>
+    <string name="label_harga">Harga</string>
+    <string name="label_status">Status</string>
+    <string name="action_muat_ulang">Muat ulang</string>
+    <string name="action_kembali">Kembali</string>
+    <string name="action_keluar">Keluar</string>
+    <string name="loading">Memuat...</string>
+    <string name="retry">Coba lagi</string>
+    <string name="nilai_kosong">-</string>
+    <string name="format_rupiah">Rp%1$s</string>
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_terjual">Terjual</string>
+    <string name="status_tidak_dikenal">Tidak diketahui</string>
+    <string name="pesan_data_kosong">Belum ada data hewan</string>
+    <string name="pesan_cari_kosong">Tidak ada hewan yang cocok</string>
+    <string name="pesan_gagal_tidak_ditemukan">Data hewan tidak ditemukan</string>
+    <string name="pesan_sesi_berakhir">Sesi berakhir. Silakan masuk kembali.</string>
+
     <!-- Pesan & galat -->
     <string name="galat_email_wajib">Email wajib diisi</string>
     <string name="galat_email_tidak_valid">Format email tidak valid</string>
@@ -23,7 +46,4 @@
     <string name="pesan_gagal_server">Terjadi kesalahan pada server</string>
     <string name="pesan_gagal_validasi">Data tidak valid</string>
     <string name="pesan_gagal_umum">Terjadi kesalahan</string>
-
-    <!-- Home sementara -->
-    <string name="action_keluar">Keluar</string>
 </resources>
