@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -169,7 +170,7 @@ fun FormHewanBody(
         ) {
             if (sedangMemproses) {
                 CircularProgressIndicator(
-                    modifier = Modifier.padding(dimensionResource(R.dimen.spacing_small)),
+                    modifier = Modifier.size(dimensionResource(R.dimen.size_icon)),
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             } else {

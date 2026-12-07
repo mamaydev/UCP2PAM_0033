@@ -1,6 +1,7 @@
 package com.mamay.ternakku.repositori
 
 import android.content.Context
+import androidx.core.content.edit
 
 private const val NAMA_PREFS = "sesi_ternakku"
 private const val KEY_TOKEN = "token"
@@ -24,16 +25,16 @@ class PrefsSesiRepository(context: Context) : SesiRepository {
         prefs.getString(KEY_USERNAME, null)?.takeIf { it.isNotBlank() }
 
     override fun simpanSesi(token: String, username: String) {
-        prefs.edit()
-            .putString(KEY_TOKEN, token)
-            .putString(KEY_USERNAME, username)
-            .apply()
+        prefs.edit {
+            putString(KEY_TOKEN, token)
+            putString(KEY_USERNAME, username)
+        }
     }
 
     override fun hapusSesi() {
-        prefs.edit()
-            .remove(KEY_TOKEN)
-            .remove(KEY_USERNAME)
-            .apply()
+        prefs.edit {
+            remove(KEY_TOKEN)
+            remove(KEY_USERNAME)
+        }
     }
 }
