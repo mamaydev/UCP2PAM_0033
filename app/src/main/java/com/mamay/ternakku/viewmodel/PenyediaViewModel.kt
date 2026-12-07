@@ -28,5 +28,14 @@ object PenyediaViewModel {
                 repositoryHewan = aplikasiTernak().container.repositoryHewan
             )
         }
+        initializer {
+            EntryViewModel(aplikasiTernak().container.repositoryHewan)
+        }
+        initializer {
+            EditViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                repositoryHewan = aplikasiTernak().container.repositoryHewan
+            )
+        }
     }
 }
