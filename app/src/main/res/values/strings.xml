@@ -16,15 +16,29 @@
 
     <!-- Daftar & detail -->
     <string name="judul_detail_hewan">Detail Hewan</string>
+    <string name="judul_tambah_hewan">Tambah Hewan</string>
+    <string name="judul_ubah_hewan">Ubah Hewan</string>
     <string name="placeholder_cari">Cari nama atau jenis</string>
     <string name="label_nama">Nama</string>
     <string name="label_jenis">Jenis</string>
     <string name="label_tanggal_lahir">Tanggal Lahir</string>
     <string name="label_harga">Harga</string>
     <string name="label_status">Status</string>
+    <string name="placeholder_nama">Contoh: Sapi Limousin</string>
+    <string name="placeholder_jenis">Contoh: Sapi</string>
+    <string name="placeholder_harga">Contoh: 25000000</string>
     <string name="action_muat_ulang">Muat ulang</string>
     <string name="action_kembali">Kembali</string>
     <string name="action_keluar">Keluar</string>
+    <string name="action_tambah">Tambah</string>
+    <string name="action_ubah">Ubah</string>
+    <string name="action_hapus">Hapus</string>
+    <string name="action_simpan">Simpan</string>
+    <string name="action_batal">Batal</string>
+    <string name="action_ya">Ya</string>
+    <string name="action_pilih_tanggal">Pilih tanggal</string>
+    <string name="action_hapus_tanggal">Hapus tanggal</string>
+    <string name="cd_tambah_hewan">Tambah hewan</string>
     <string name="loading">Memuat...</string>
     <string name="retry">Coba lagi</string>
     <string name="nilai_kosong">-</string>
@@ -37,11 +51,21 @@
     <string name="pesan_gagal_tidak_ditemukan">Data hewan tidak ditemukan</string>
     <string name="pesan_sesi_berakhir">Sesi berakhir. Silakan masuk kembali.</string>
 
+    <!-- Dialog -->
+    <string name="pesan_konfirmasi_hapus_judul">Hapus hewan?</string>
+    <string name="pesan_konfirmasi_hapus_isi">Data %1$s akan dihapus permanen.</string>
+    <string name="pesan_konfirmasi_keluar_judul">Keluar?</string>
+    <string name="pesan_konfirmasi_keluar_isi">Kamu harus masuk kembali untuk mengakses data.</string>
+
     <!-- Pesan & galat -->
     <string name="galat_email_wajib">Email wajib diisi</string>
     <string name="galat_email_tidak_valid">Format email tidak valid</string>
     <string name="galat_password_wajib">Password wajib diisi</string>
     <string name="galat_kredensial_salah">Email atau password salah</string>
+    <string name="galat_nama_wajib">Nama wajib diisi</string>
+    <string name="galat_jenis_wajib">Jenis wajib diisi</string>
+    <string name="galat_harga_tidak_valid">Harga harus angka lebih dari 0</string>
+    <string name="galat_tanggal_tidak_valid">Tanggal tidak valid</string>
     <string name="pesan_gagal_jaringan">Tidak dapat terhubung ke server</string>
     <string name="pesan_gagal_server">Terjadi kesalahan pada server</string>
     <string name="pesan_gagal_validasi">Data tidak valid</string>

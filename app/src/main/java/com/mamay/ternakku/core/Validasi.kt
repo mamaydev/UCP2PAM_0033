@@ -15,7 +15,10 @@ object Validasi {
             isLenient = false
             timeZone = TimeZone.getTimeZone("UTC")
         }
-        val tanggal = runCatching { format.parse(iso) }.getOrNull() ?: return false
-        return !tanggal.after(Date())
+        if (runCatching { format.parse(iso) }.getOrNull() == null) return false
+        // Bandingkan date-only dengan tanggal lokal hari ini; jangan memakai instant UTC
+        // karena tanggal yang dipilih DatePicker adalah tengah malam UTC.
+        val hariIni = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        return iso <= hariIni
     }
 }
