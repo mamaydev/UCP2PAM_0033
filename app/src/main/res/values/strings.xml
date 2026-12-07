@@ -1,5 +1,29 @@
 <resources>
     <string name="app_name">TernakKU</string>
+
+    <!-- Izin platform -->
     <string name="pesan_izin_jaringan_lokal">Izin jaringan lokal diperlukan untuk terhubung ke server demo.</string>
     <string name="action_beri_izin">Beri izin</string>
+
+    <!-- Login -->
+    <string name="judul_login">Masuk ke TernakKU</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="placeholder_email">nama@contoh.com</string>
+    <string name="action_masuk">Masuk</string>
+    <string name="action_tampilkan_password">Tampilkan password</string>
+    <string name="action_sembunyikan_password">Sembunyikan password</string>
+
+    <!-- Pesan & galat -->
+    <string name="galat_email_wajib">Email wajib diisi</string>
+    <string name="galat_email_tidak_valid">Format email tidak valid</string>
+    <string name="galat_password_wajib">Password wajib diisi</string>
+    <string name="galat_kredensial_salah">Email atau password salah</string>
+    <string name="pesan_gagal_jaringan">Tidak dapat terhubung ke server</string>
+    <string name="pesan_gagal_server">Terjadi kesalahan pada server</string>
+    <string name="pesan_gagal_validasi">Data tidak valid</string>
+    <string name="pesan_gagal_umum">Terjadi kesalahan</string>
+
+    <!-- Home sementara -->
+    <string name="action_keluar">Keluar</string>
 </resources>
