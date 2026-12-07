@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">TernakKU</string>
+    <string name="pesan_izin_jaringan_lokal">Izin jaringan lokal diperlukan untuk terhubung ke server demo.</string>
+    <string name="action_beri_izin">Beri izin</string>
+</resources>
