@@ -10,6 +10,13 @@ object Validasi {
 
     fun emailValid(nilai: String): Boolean = POLA_EMAIL.matches(nilai.trim())
 
+    fun usernameValid(nilai: String): Boolean {
+        val bersih = nilai.trim()
+        return bersih.length >= 3 && bersih.none { it.isWhitespace() }
+    }
+
+    fun passwordValid(nilai: String): Boolean = nilai.length >= 8
+
     fun tanggalValid(iso: String): Boolean {
         val format = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
             isLenient = false

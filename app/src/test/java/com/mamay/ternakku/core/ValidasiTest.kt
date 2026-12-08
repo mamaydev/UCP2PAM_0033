@@ -25,6 +25,26 @@ class ValidasiTest {
     }
 
     @Test
+    fun usernameValidMinimalTigaTanpaSpasi() {
+        assertTrue(Validasi.usernameValid("demoternak"))
+        assertTrue(Validasi.usernameValid("  abc  "))
+    }
+
+    @Test
+    fun usernameTidakValid() {
+        assertFalse(Validasi.usernameValid(""))
+        assertFalse(Validasi.usernameValid("ab"))
+        assertFalse(Validasi.usernameValid("dua kata"))
+    }
+
+    @Test
+    fun passwordValidMinimalDelapan() {
+        assertTrue(Validasi.passwordValid("12345678"))
+        assertFalse(Validasi.passwordValid("1234567"))
+        assertFalse(Validasi.passwordValid(""))
+    }
+
+    @Test
     fun tanggalMasaLaluValid() {
         assertTrue(Validasi.tanggalValid("2023-05-20"))
     }

@@ -42,6 +42,7 @@ import com.mamay.ternakku.viewmodel.state.StatusAksi
 @Composable
 fun LoginScreen(
     onMasuk: () -> Unit,
+    onDaftar: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -59,6 +60,7 @@ fun LoginScreen(
         onEmailChange = viewModel::ubahEmail,
         onPasswordChange = viewModel::ubahPassword,
         onMasuk = viewModel::masuk,
+        onDaftar = onDaftar,
         modifier = modifier
     )
 }
@@ -73,6 +75,7 @@ private fun LoginBody(
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onMasuk: () -> Unit,
+    onDaftar: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var tampilPassword by rememberSaveable { mutableStateOf(false) }
@@ -180,6 +183,14 @@ private fun LoginBody(
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium
             )
+        }
+
+        TextButton(
+            onClick = onDaftar,
+            enabled = !sedangMemproses,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(R.string.action_ke_daftar))
         }
     }
 }

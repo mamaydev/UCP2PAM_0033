@@ -9,6 +9,18 @@ data class BodyLogin(
 )
 
 @Serializable
+data class BodyDaftar(
+    val username: String,
+    val email: String,
+    val password: String
+)
+
+@Serializable
+data class ResponsDaftar(
+    val message: String = ""
+)
+
+@Serializable
 data class DataPengguna(
     val id: String = "",
     val username: String = ""

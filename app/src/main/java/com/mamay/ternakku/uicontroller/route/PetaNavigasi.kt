@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.mamay.ternakku.R
 import com.mamay.ternakku.TernakKuApp
+import com.mamay.ternakku.view.DaftarScreen
 import com.mamay.ternakku.view.DetailScreen
 import com.mamay.ternakku.view.EditScreen
 import com.mamay.ternakku.view.EntryScreen
@@ -27,6 +28,7 @@ fun PetaNavigasi(
     val aplikasi = konteks.applicationContext as TernakKuApp
     val navController = rememberNavController()
     val pesanSesiBerakhir = stringResource(R.string.pesan_sesi_berakhir)
+    val pesanRegistrasiBerhasil = stringResource(R.string.pesan_registrasi_berhasil)
 
     val kembaliKeLogin: () -> Unit = {
         aplikasi.container.sesiRepository.hapusSesi()
@@ -62,6 +64,20 @@ fun PetaNavigasi(
                     navController.navigate(DestinasiHome.route) {
                         popUpTo(DestinasiLogin.route) { inclusive = true }
                     }
+                },
+                onDaftar = { navController.navigate(DestinasiDaftar.route) }
+            )
+        }
+        composable(DestinasiDaftar.route) {
+            DaftarScreen(
+                onMasuk = { navController.popBackStack() },
+                onDaftarSelesai = {
+                    Toast.makeText(
+                        konteks,
+                        pesanRegistrasiBerhasil,
+                        Toast.LENGTH_LONG
+                    ).show()
+                    navController.popBackStack()
                 }
             )
         }

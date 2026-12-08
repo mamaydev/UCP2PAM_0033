@@ -20,6 +20,9 @@ object PenyediaViewModel {
             )
         }
         initializer {
+            DaftarViewModel(aplikasiTernak().container.repositoryAuth)
+        }
+        initializer {
             HomeViewModel(aplikasiTernak().container.repositoryHewan)
         }
         initializer {

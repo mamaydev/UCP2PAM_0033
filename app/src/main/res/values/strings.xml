@@ -14,6 +14,22 @@
     <string name="action_tampilkan_password">Tampilkan password</string>
     <string name="action_sembunyikan_password">Sembunyikan password</string>
 
+    <!-- Registrasi -->
+    <string name="judul_daftar">Daftar Akun TernakKU</string>
+    <string name="label_username">Username</string>
+    <string name="placeholder_username">Minimal 3 karakter, tanpa spasi</string>
+    <string name="label_konfirmasi_password">Konfirmasi Password</string>
+    <string name="action_daftar">Daftar</string>
+    <string name="action_ke_daftar">Belum punya akun? Daftar</string>
+    <string name="action_ke_masuk">Sudah punya akun? Masuk</string>
+    <string name="galat_username_wajib">Username wajib diisi</string>
+    <string name="galat_username_minimal">Username minimal 3 karakter</string>
+    <string name="galat_username_spasi">Username tidak boleh mengandung spasi</string>
+    <string name="galat_password_minimal">Password minimal 8 karakter</string>
+    <string name="galat_konfirmasi_wajib">Konfirmasi password wajib diisi</string>
+    <string name="galat_konfirmasi_tidak_cocok">Password dan konfirmasi tidak sama</string>
+    <string name="pesan_registrasi_berhasil">Registrasi berhasil. Silakan masuk.</string>
+
     <!-- Daftar & detail -->
     <string name="judul_detail_hewan">Detail Hewan</string>
     <string name="judul_tambah_hewan">Tambah Hewan</string>

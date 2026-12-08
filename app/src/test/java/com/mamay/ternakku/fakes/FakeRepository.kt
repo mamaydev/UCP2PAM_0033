@@ -67,15 +67,28 @@ class FakeRepositoryHewan : RepositoryHewan {
 
 class FakeRepositoryAuth : RepositoryAuth {
     var hasil: Hasil<SesiLogin> = Hasil.Sukses(SesiLogin("token-uji", "pengguna"))
+    var hasilDaftar: Hasil<Unit> = Hasil.Sukses(Unit)
     var dipanggil = 0
+    var jumlahDaftar = 0
     var emailTerakhir: String? = null
     var passwordTerakhir: String? = null
+    var usernameDaftar: String? = null
+    var emailDaftar: String? = null
+    var passwordDaftar: String? = null
 
     override suspend fun login(email: String, password: String): Hasil<SesiLogin> {
         dipanggil++
         emailTerakhir = email
         passwordTerakhir = password
         return hasil
+    }
+
+    override suspend fun daftar(username: String, email: String, password: String): Hasil<Unit> {
+        jumlahDaftar++
+        usernameDaftar = username
+        emailDaftar = email
+        passwordDaftar = password
+        return hasilDaftar
     }
 }
 
