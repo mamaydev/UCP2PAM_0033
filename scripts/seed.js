@@ -1,5 +1,5 @@
 const API = process.env.API_BASE_URL || 'http://localhost:3000/api/v1';
-const email = process.env.SEED_EMAIL || 'demo@ternakku.local';
+const email = process.env.SEED_EMAIL || 'demo@gmail.com';
 const username = process.env.SEED_USERNAME || 'demoternak';
 const password = process.env.SEED_PASSWORD || 'DemoTernak123';
 

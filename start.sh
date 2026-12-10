@@ -17,7 +17,7 @@ DB_USER=ternak
 DB_PASSWORD=$DB_PASS
 DB_ROOT_PASSWORD=$ROOT_PASS
 JWT_SECRET=$JWT_SECRET
-SEED_EMAIL=demo@ternakku.local
+SEED_EMAIL=demo@gmail.com
 SEED_USERNAME=demoternak
 SEED_PASSWORD=DemoTernak123
 ENV
@@ -38,7 +38,7 @@ for _ in $(seq 1 90); do
   if curl -fsS http://localhost:3000/health >/dev/null 2>&1; then
     sleep 2
     echo "Backend siap: http://localhost:3000"
-    echo "Login demo: demo@ternakku.local / DemoTernak123"
+    echo "Login demo: demo@gmail.com / DemoTernak123"
     docker compose --env-file .env.docker ps
     exit 0
   fi
