@@ -8,9 +8,9 @@ const validate = require('../../middlewares/validate.middleware');
 router.use(authMiddleware);
 
 router.get('/', hewanController.getMany);
-router.get('/:id', hewanController.getOne);
+router.get('/:id', hewanValidation.idParam, validate, hewanController.getOne);
 router.post('/', hewanValidation.createHewan, validate, hewanController.create);
-router.put('/:id', hewanValidation.updateHewan, validate, hewanController.update);
-router.delete('/:id', hewanController.remove);
+router.put('/:id', hewanValidation.idParam, hewanValidation.updateHewan, validate, hewanController.update);
+router.delete('/:id', hewanValidation.idParam, validate, hewanController.remove);
 
 module.exports = router;
