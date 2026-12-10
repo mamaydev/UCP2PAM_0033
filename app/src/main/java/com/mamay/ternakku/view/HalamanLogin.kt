@@ -1,6 +1,7 @@
 package com.mamay.ternakku.view
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mamay.ternakku.R
 import com.mamay.ternakku.core.JenisGalat
+import com.mamay.ternakku.core.Validasi
 import com.mamay.ternakku.viewmodel.AuthViewModel
 import com.mamay.ternakku.viewmodel.PenyediaViewModel
 import com.mamay.ternakku.viewmodel.state.StatusAksi
@@ -81,116 +83,139 @@ private fun LoginBody(
     var tampilPassword by rememberSaveable { mutableStateOf(false) }
     val sedangMemproses = status is StatusAksi.Memproses
 
-    Column(
+    // Box memusatkan form saat ruang cukup; Column yang scrollable menjaga
+    // field tetap terjangkau saat keyboard muncul atau layar pendek.
+    Box(
         modifier = modifier
             .fillMaxSize()
-            .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(dimensionResource(R.dimen.padding_large)),
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
+            .imePadding(),
+        contentAlignment = Alignment.Center
     ) {
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_large)))
-        Text(
-            text = stringResource(R.string.judul_login),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
-
-        OutlinedTextField(
-            value = email,
-            onValueChange = onEmailChange,
-            label = { Text(stringResource(R.string.label_email)) },
-            placeholder = { Text(stringResource(R.string.placeholder_email)) },
-            singleLine = true,
-            isError = emailError,
-            supportingText = if (emailError) {
-                {
-                    Text(
-                        stringResource(
-                            if (email.isBlank()) R.string.galat_email_wajib
-                            else R.string.galat_email_tidak_valid
-                        )
-                    )
-                }
-            } else {
-                null
-            },
-            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                keyboardType = KeyboardType.Email,
-                imeAction = ImeAction.Next
-            ),
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        OutlinedTextField(
-            value = password,
-            onValueChange = onPasswordChange,
-            label = { Text(stringResource(R.string.label_password)) },
-            singleLine = true,
-            isError = passwordError,
-            supportingText = if (passwordError) {
-                { Text(stringResource(R.string.galat_password_wajib)) }
-            } else {
-                null
-            },
-            visualTransformation = if (tampilPassword) {
-                VisualTransformation.None
-            } else {
-                PasswordVisualTransformation()
-            },
-            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                keyboardType = KeyboardType.Password,
-                imeAction = ImeAction.Done
-            ),
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        TextButton(
-            onClick = { tampilPassword = !tampilPassword },
-            modifier = Modifier.align(Alignment.End)
-        ) {
-            Text(
-                text = stringResource(
-                    if (tampilPassword) R.string.action_sembunyikan_password
-                    else R.string.action_tampilkan_password
-                )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(dimensionResource(R.dimen.padding_large)),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.spacing_medium)
             )
-        }
-
-        Button(
-            onClick = onMasuk,
-            enabled = !sedangMemproses,
-            modifier = Modifier.fillMaxWidth()
         ) {
-            if (sedangMemproses) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(dimensionResource(R.dimen.size_icon)),
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            } else {
-                Text(text = stringResource(R.string.action_masuk))
-            }
-        }
-
-        val galat = status as? StatusAksi.Gagal
-        if (galat != null) {
             Text(
-                text = pesanGalat(galat),
-                color = MaterialTheme.colorScheme.error,
+                text = stringResource(R.string.judul_login),
+                style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodyMedium
+                textAlign = TextAlign.Center
             )
-        }
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
 
-        TextButton(
-            onClick = onDaftar,
-            enabled = !sedangMemproses,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(text = stringResource(R.string.action_ke_daftar))
+            OutlinedTextField(
+                value = email,
+                onValueChange = onEmailChange,
+                label = { Text(stringResource(R.string.label_email)) },
+                placeholder = { Text(stringResource(R.string.placeholder_email)) },
+                singleLine = true,
+                isError = emailError,
+                supportingText = if (emailError) {
+                    {
+                        Text(
+                            stringResource(
+                                when {
+                                    email.isBlank() -> R.string.galat_email_wajib
+                                    email.trim().length > Validasi.EMAIL_MAX ->
+                                        R.string.galat_email_terlalu_panjang
+                                    else -> R.string.galat_email_tidak_valid
+                                }
+                            )
+                        )
+                    }
+                } else {
+                    null
+                },
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                    keyboardType = KeyboardType.Email,
+                    imeAction = ImeAction.Next
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = password,
+                onValueChange = onPasswordChange,
+                label = { Text(stringResource(R.string.label_password)) },
+                singleLine = true,
+                isError = passwordError,
+                supportingText = if (passwordError) {
+                    {
+                        Text(
+                            stringResource(
+                                if (Validasi.passwordTerlaluPanjang(password)) {
+                                    R.string.galat_password_terlalu_panjang
+                                } else {
+                                    R.string.galat_password_wajib
+                                }
+                            )
+                        )
+                    }
+                } else {
+                    null
+                },
+                visualTransformation = if (tampilPassword) {
+                    VisualTransformation.None
+                } else {
+                    PasswordVisualTransformation()
+                },
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                    keyboardType = KeyboardType.Password,
+                    imeAction = ImeAction.Done
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            TextButton(
+                onClick = { tampilPassword = !tampilPassword },
+                modifier = Modifier.align(Alignment.End)
+            ) {
+                Text(
+                    text = stringResource(
+                        if (tampilPassword) R.string.action_sembunyikan_password
+                        else R.string.action_tampilkan_password
+                    )
+                )
+            }
+
+            Button(
+                onClick = onMasuk,
+                enabled = !sedangMemproses,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                if (sedangMemproses) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(dimensionResource(R.dimen.size_icon)),
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                } else {
+                    Text(text = stringResource(R.string.action_masuk))
+                }
+            }
+
+            val galat = status as? StatusAksi.Gagal
+            if (galat != null) {
+                Text(
+                    text = pesanGalat(galat),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+            TextButton(
+                onClick = onDaftar,
+                enabled = !sedangMemproses,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = stringResource(R.string.action_ke_daftar))
+            }
         }
     }
 }
