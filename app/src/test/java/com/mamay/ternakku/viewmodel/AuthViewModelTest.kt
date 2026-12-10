@@ -50,6 +50,29 @@ class AuthViewModelTest {
     }
 
     @Test
+    fun passwordTerlaluPanjangMenampilkanError() {
+        viewModel.ubahEmail("demo@ternakku.local")
+        viewModel.ubahPassword("a".repeat(73))
+
+        viewModel.masuk()
+
+        assertFalse(viewModel.emailError)
+        assertTrue(viewModel.passwordError)
+        assertEquals(0, repository.dipanggil)
+    }
+
+    @Test
+    fun passwordHanyaSpasiMenampilkanError() {
+        viewModel.ubahEmail("demo@ternakku.local")
+        viewModel.ubahPassword("        ")
+
+        viewModel.masuk()
+
+        assertTrue(viewModel.passwordError)
+        assertEquals(0, repository.dipanggil)
+    }
+
+    @Test
     fun loginSuksesMenyimpanSesi() = runTest {
         repository.hasil = Hasil.Sukses(SesiLogin("token-abc", "demoternak"))
         viewModel.ubahEmail("demo@ternakku.local")

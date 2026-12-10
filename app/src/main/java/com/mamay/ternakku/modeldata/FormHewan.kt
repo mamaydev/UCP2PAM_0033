@@ -2,6 +2,9 @@ package com.mamay.ternakku.modeldata
 
 import com.mamay.ternakku.core.Validasi
 
+const val NAMA_MAKS = 100
+const val HARGA_MAKS = 1_000_000_000
+
 data class FormHewan(
     val nama: String = "",
     val jenis: String = "",
@@ -24,9 +27,11 @@ fun FormHewan.validasi(): ValidasiForm {
     val jenisBersih = jenis.trim()
     val harga = hargaTeks.trim().toIntOrNull()
     return ValidasiForm(
-        namaValid = namaBersih.isNotEmpty() && namaBersih.length <= 100,
-        jenisValid = jenisBersih.isNotEmpty() && jenisBersih.length <= 50,
-        hargaValid = harga != null && harga > 0,
+        namaValid = namaBersih.isNotEmpty() &&
+            namaBersih.length <= NAMA_MAKS &&
+            Validasi.namaHewanValid(namaBersih),
+        jenisValid = jenisHewanValid(jenisBersih),
+        hargaValid = harga != null && harga in 1..HARGA_MAKS,
         tanggalValid = tanggalLahir == null || Validasi.tanggalValid(tanggalLahir)
     )
 }

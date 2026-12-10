@@ -70,7 +70,7 @@ class DaftarViewModel(
         if (status is StatusAksi.Memproses) return
 
         val usernameValid = Validasi.usernameValid(username)
-        val emailValid = Validasi.emailValid(email)
+        val emailValid = Validasi.emailRegistrasiValid(email)
         val passwordValid = Validasi.passwordValid(password)
         val konfirmasiValid = konfirmasiPassword.isNotBlank() &&
             konfirmasiPassword == password

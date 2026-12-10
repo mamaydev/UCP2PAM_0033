@@ -48,6 +48,7 @@ fun HomeScreen(
     onKeluar: () -> Unit,
     onSesiBerakhir: () -> Unit,
     modifier: Modifier = Modifier,
+    username: String? = null,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     var tampilDialogKeluar by rememberSaveable { mutableStateOf(false) }
@@ -64,6 +65,9 @@ fun HomeScreen(
         topBar = {
             TernakTopAppBar(
                 title = stringResource(R.string.app_name),
+                subtitle = username
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { stringResource(R.string.sapaan_pengguna, it) },
                 actions = {
                     IconButton(onClick = viewModel::muat) {
                         Icon(

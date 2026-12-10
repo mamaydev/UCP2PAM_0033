@@ -15,16 +15,22 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -32,12 +38,17 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.mamay.ternakku.R
+import com.mamay.ternakku.core.Validasi
 import com.mamay.ternakku.core.formatTanggalIso
 import com.mamay.ternakku.core.millisKeTanggalIso
 import com.mamay.ternakku.core.tanggalIsoKeMillis
+import com.mamay.ternakku.modeldata.DAFTAR_JENIS
 import com.mamay.ternakku.modeldata.FormHewan
+import com.mamay.ternakku.modeldata.HARGA_MAKS
+import com.mamay.ternakku.modeldata.NAMA_MAKS
 import com.mamay.ternakku.modeldata.StatusHewan
 import com.mamay.ternakku.modeldata.ValidasiForm
+import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,11 +67,19 @@ fun FormHewanBody(
     modifier: Modifier = Modifier
 ) {
     var tampilDialogTanggal by rememberSaveable { mutableStateOf(false) }
-    val tampilkanGalatNama = sudahCobaSimpan && !validasi.namaValid
-    val tampilkanGalatJenis = sudahCobaSimpan && !validasi.jenisValid
+    var menuJenisTerbuka by rememberSaveable { mutableStateOf(false) }
+    val namaTerlaluPanjang = form.nama.trim().length > NAMA_MAKS
+    val namaKarakterSalah = form.nama.isNotBlank() &&
+        !Validasi.namaHewanValid(form.nama.trim())
+    val tampilkanGalatNama = !validasi.namaValid &&
+        (sudahCobaSimpan || namaTerlaluPanjang || namaKarakterSalah)
+    val tampilkanGalatJenis = !validasi.jenisValid &&
+        (sudahCobaSimpan || form.jenis.isNotBlank())
+    val hargaTerlaluBesar =
+        form.hargaTeks.trim().toLongOrNull()?.let { it > HARGA_MAKS } == true
     val tampilkanGalatHarga = !validasi.hargaValid &&
         (form.hargaTeks.isNotBlank() || sudahCobaSimpan)
-    val tampilkanGalatTanggal = !validasi.tanggalValid && sudahCobaSimpan
+    val tampilkanGalatTanggal = form.tanggalLahir != null && !validasi.tanggalValid
 
     Column(
         modifier = modifier
@@ -78,27 +97,70 @@ fun FormHewanBody(
             singleLine = true,
             isError = tampilkanGalatNama,
             supportingText = if (tampilkanGalatNama) {
-                { Text(stringResource(R.string.galat_nama_wajib)) }
+                {
+                    Text(
+                        stringResource(
+                            when {
+                                namaTerlaluPanjang -> R.string.galat_nama_terlalu_panjang
+                                namaKarakterSalah -> R.string.galat_nama_karakter
+                                else -> R.string.galat_nama_wajib
+                            }
+                        )
+                    )
+                }
             } else {
                 null
             },
             modifier = Modifier.fillMaxWidth()
         )
 
-        OutlinedTextField(
-            value = form.jenis,
-            onValueChange = onJenisChange,
-            label = { Text(stringResource(R.string.label_jenis)) },
-            placeholder = { Text(stringResource(R.string.placeholder_jenis)) },
-            singleLine = true,
-            isError = tampilkanGalatJenis,
-            supportingText = if (tampilkanGalatJenis) {
-                { Text(stringResource(R.string.galat_jenis_wajib)) }
-            } else {
-                null
-            },
+        ExposedDropdownMenuBox(
+            expanded = menuJenisTerbuka,
+            onExpandedChange = { menuJenisTerbuka = it },
             modifier = Modifier.fillMaxWidth()
-        )
+        ) {
+            OutlinedTextField(
+                value = form.jenis,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.label_jenis)) },
+                placeholder = { Text(stringResource(R.string.placeholder_jenis)) },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = menuJenisTerbuka)
+                },
+                singleLine = true,
+                isError = tampilkanGalatJenis,
+                supportingText = if (tampilkanGalatJenis) {
+                    {
+                        Text(
+                            stringResource(
+                                if (form.jenis.isBlank()) R.string.galat_jenis_wajib
+                                else R.string.galat_jenis_tidak_valid
+                            )
+                        )
+                    }
+                } else {
+                    null
+                },
+                modifier = Modifier
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                    .fillMaxWidth()
+            )
+            ExposedDropdownMenu(
+                expanded = menuJenisTerbuka,
+                onDismissRequest = { menuJenisTerbuka = false }
+            ) {
+                DAFTAR_JENIS.forEach { jenis ->
+                    DropdownMenuItem(
+                        text = { Text(jenis) },
+                        onClick = {
+                            onJenisChange(jenis)
+                            menuJenisTerbuka = false
+                        }
+                    )
+                }
+            }
+        }
 
         OutlinedTextField(
             value = formatTanggalIso(form.tanggalLahir) ?: stringResource(R.string.nilai_kosong),
@@ -130,13 +192,20 @@ fun FormHewanBody(
 
         OutlinedTextField(
             value = form.hargaTeks,
-            onValueChange = { nilai -> onHargaChange(nilai.filter { it.isDigit() }) },
+            onValueChange = { nilai -> onHargaChange(nilai.filter { it.isDigit() }.take(10)) },
             label = { Text(stringResource(R.string.label_harga)) },
             placeholder = { Text(stringResource(R.string.placeholder_harga)) },
             singleLine = true,
             isError = tampilkanGalatHarga,
             supportingText = if (tampilkanGalatHarga) {
-                { Text(stringResource(R.string.galat_harga_tidak_valid)) }
+                {
+                    Text(
+                        stringResource(
+                            if (hargaTerlaluBesar) R.string.galat_harga_terlalu_besar
+                            else R.string.galat_harga_tidak_valid
+                        )
+                    )
+                }
             } else {
                 null
             },
@@ -188,8 +257,17 @@ fun FormHewanBody(
     }
 
     if (tampilDialogTanggal) {
+        val hariIniMillis = remember { tanggalIsoKeMillis(Validasi.hariIniIso()) }
+        val tahunIni = remember { Calendar.getInstance().get(Calendar.YEAR) }
         val state = rememberDatePickerState(
-            initialSelectedDateMillis = tanggalIsoKeMillis(form.tanggalLahir ?: "")
+            initialSelectedDateMillis = tanggalIsoKeMillis(form.tanggalLahir ?: ""),
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+                    hariIniMillis == null || utcTimeMillis <= hariIniMillis
+
+                override fun isSelectableYear(year: Int): Boolean =
+                    year <= tahunIni
+            }
         )
         DatePickerDialog(
             onDismissRequest = { tampilDialogTanggal = false },

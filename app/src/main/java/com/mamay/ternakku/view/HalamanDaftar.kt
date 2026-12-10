@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mamay.ternakku.R
 import com.mamay.ternakku.core.JenisGalat
+import com.mamay.ternakku.core.Validasi
 import com.mamay.ternakku.viewmodel.DaftarViewModel
 import com.mamay.ternakku.viewmodel.PenyediaViewModel
 import com.mamay.ternakku.viewmodel.state.StatusAksi
@@ -124,7 +125,11 @@ private fun DaftarBody(
                         stringResource(
                             when {
                                 username.isBlank() -> R.string.galat_username_wajib
+                                username.trim().length > Validasi.USERNAME_MAX ->
+                                    R.string.galat_username_terlalu_panjang
                                 username.any { it.isWhitespace() } -> R.string.galat_username_spasi
+                                username.any { !it.isLetterOrDigit() } ->
+                                    R.string.galat_username_karakter
                                 else -> R.string.galat_username_minimal
                             }
                         )
@@ -151,8 +156,15 @@ private fun DaftarBody(
                 {
                     Text(
                         stringResource(
-                            if (email.isBlank()) R.string.galat_email_wajib
-                            else R.string.galat_email_tidak_valid
+                            when {
+                                email.isBlank() -> R.string.galat_email_wajib
+                                email.trim().length > Validasi.EMAIL_MAX ->
+                                    R.string.galat_email_terlalu_panjang
+                                Validasi.emailValid(email) &&
+                                    !Validasi.emailRegistrasiValid(email) ->
+                                    R.string.galat_email_domain
+                                else -> R.string.galat_email_tidak_valid
+                            }
                         )
                     )
                 }
@@ -176,8 +188,16 @@ private fun DaftarBody(
                 {
                     Text(
                         stringResource(
-                            if (password.isBlank()) R.string.galat_password_wajib
-                            else R.string.galat_password_minimal
+                            when {
+                                password.isEmpty() -> R.string.galat_password_wajib
+                                password.length < Validasi.PASSWORD_MIN ->
+                                    R.string.galat_password_minimal
+                                Validasi.passwordTerlaluPanjang(password) ->
+                                    R.string.galat_password_terlalu_panjang
+                                password.all { it.isWhitespace() } ->
+                                    R.string.galat_password_spasi
+                                else -> R.string.galat_password_minimal
+                            }
                         )
                     )
                 }

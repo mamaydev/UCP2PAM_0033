@@ -29,7 +29,7 @@ class DaftarViewModelTest {
 
     private fun isiFormValid() {
         viewModel.ubahUsername("ujiregister")
-        viewModel.ubahEmail("uji.register@ternakku.local")
+        viewModel.ubahEmail("uji.register@gmail.com")
         viewModel.ubahPassword("Register123")
         viewModel.ubahKonfirmasiPassword("Register123")
     }
@@ -69,6 +69,28 @@ class DaftarViewModelTest {
     }
 
     @Test
+    fun usernameDenganSimbolMenampilkanError() {
+        isiFormValid()
+        viewModel.ubahUsername("user_1")
+
+        viewModel.daftar()
+
+        assertTrue(viewModel.usernameError)
+        assertEquals(0, repository.jumlahDaftar)
+    }
+
+    @Test
+    fun emailDomainTidakDiizinkanMenampilkanError() {
+        isiFormValid()
+        viewModel.ubahEmail("uji.register@ternakku.local")
+
+        viewModel.daftar()
+
+        assertTrue(viewModel.emailError)
+        assertEquals(0, repository.jumlahDaftar)
+    }
+
+    @Test
     fun emailTidakValidMenampilkanError() {
         isiFormValid()
         viewModel.ubahEmail("bukan-email")
@@ -80,10 +102,45 @@ class DaftarViewModelTest {
     }
 
     @Test
-    fun passwordKurangDelapanKarakterMenampilkanError() {
+    fun passwordKurangEnamKarakterMenampilkanError() {
         isiFormValid()
-        viewModel.ubahPassword("1234567")
-        viewModel.ubahKonfirmasiPassword("1234567")
+        viewModel.ubahPassword("12345")
+        viewModel.ubahKonfirmasiPassword("12345")
+
+        viewModel.daftar()
+
+        assertTrue(viewModel.passwordError)
+        assertEquals(0, repository.jumlahDaftar)
+    }
+
+    @Test
+    fun usernameTerlaluPanjangMenampilkanError() {
+        isiFormValid()
+        viewModel.ubahUsername("a".repeat(51))
+
+        viewModel.daftar()
+
+        assertTrue(viewModel.usernameError)
+        assertEquals(0, repository.jumlahDaftar)
+    }
+
+    @Test
+    fun passwordHanyaSpasiMenampilkanError() {
+        isiFormValid()
+        viewModel.ubahPassword("        ")
+        viewModel.ubahKonfirmasiPassword("        ")
+
+        viewModel.daftar()
+
+        assertTrue(viewModel.passwordError)
+        assertEquals(0, repository.jumlahDaftar)
+    }
+
+    @Test
+    fun passwordTerlaluPanjangMenampilkanError() {
+        isiFormValid()
+        viewModel.ubahPassword("a".repeat(73))
+        viewModel.ubahKonfirmasiPassword("a".repeat(73))
 
         viewModel.daftar()
 
@@ -105,7 +162,7 @@ class DaftarViewModelTest {
     @Test
     fun daftarSuksesMemanggilRepositoryDenganNilaiTrim() = runTest {
         viewModel.ubahUsername("  ujiregister  ")
-        viewModel.ubahEmail("  uji.register@ternakku.local  ")
+        viewModel.ubahEmail("  uji.register@gmail.com  ")
         viewModel.ubahPassword("Register123")
         viewModel.ubahKonfirmasiPassword("Register123")
 
@@ -114,7 +171,7 @@ class DaftarViewModelTest {
         assertTrue(viewModel.status is StatusAksi.Sukses)
         assertEquals(1, repository.jumlahDaftar)
         assertEquals("ujiregister", repository.usernameDaftar)
-        assertEquals("uji.register@ternakku.local", repository.emailDaftar)
+        assertEquals("uji.register@gmail.com", repository.emailDaftar)
         assertEquals("Register123", repository.passwordDaftar)
     }
 

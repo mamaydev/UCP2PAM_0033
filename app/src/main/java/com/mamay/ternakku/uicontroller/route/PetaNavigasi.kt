@@ -88,7 +88,8 @@ fun PetaNavigasi(
                     navController.navigate("${DestinasiDetail.route}/$id")
                 },
                 onKeluar = kembaliKeLogin,
-                onSesiBerakhir = sesiBerakhir
+                onSesiBerakhir = sesiBerakhir,
+                username = aplikasi.container.sesiRepository.ambilUsername()
             )
         }
         composable(

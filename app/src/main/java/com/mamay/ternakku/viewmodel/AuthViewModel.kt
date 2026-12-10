@@ -46,7 +46,7 @@ class AuthViewModel(
         if (status is StatusAksi.Memproses) return
 
         val emailValid = Validasi.emailValid(email)
-        val passwordValid = password.isNotBlank()
+        val passwordValid = password.isNotBlank() && !Validasi.passwordTerlaluPanjang(password)
         emailError = !emailValid
         passwordError = !passwordValid
         if (!emailValid || !passwordValid) return

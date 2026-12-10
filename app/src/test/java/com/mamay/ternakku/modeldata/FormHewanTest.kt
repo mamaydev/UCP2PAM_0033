@@ -52,6 +52,32 @@ class FormHewanTest {
     @Test
     fun namaTerlaluPanjangTidakValid() {
         assertFalse(formValid().copy(nama = "a".repeat(101)).validasi().namaValid)
+        assertTrue(formValid().copy(nama = "a".repeat(100)).validasi().namaValid)
+    }
+
+    @Test
+    fun jenisHanyaDariDaftar() {
+        assertFalse(formValid().copy(jenis = "Kucing").validasi().jenisValid)
+        assertFalse(formValid().copy(jenis = "kambing").validasi().jenisValid)
+        for (jenis in DAFTAR_JENIS) {
+            assertTrue(
+                "jenis $jenis harus valid",
+                formValid().copy(jenis = jenis).validasi().jenisValid
+            )
+        }
+    }
+
+    @Test
+    fun namaDenganSimbolTidakValid() {
+        assertFalse(formValid().copy(nama = "Domba@Garut").validasi().namaValid)
+        assertFalse(formValid().copy(nama = "Domba_Garut").validasi().namaValid)
+    }
+
+    @Test
+    fun hargaDiAtasSatuMiliarTidakValid() {
+        assertFalse(formValid().copy(hargaTeks = "1000000001").validasi().hargaValid)
+        assertTrue(formValid().copy(hargaTeks = "1000000000").validasi().hargaValid)
+        assertFalse(formValid().copy(hargaTeks = "2147483647").validasi().hargaValid)
     }
 
     @Test

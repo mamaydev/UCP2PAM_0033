@@ -50,6 +50,6 @@ class HomeViewModel(
     }
 
     fun ubahKueri(nilai: String) {
-        kueri = nilai
+        kueri = nilai.filter { it.isLetterOrDigit() || it == ' ' }
     }
 }

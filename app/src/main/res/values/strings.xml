@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">TernakKU</string>
+    <string name="sapaan_pengguna">Halo, %1$s</string>
 
     <!-- Izin platform -->
     <string name="pesan_izin_jaringan_lokal">Izin jaringan lokal diperlukan untuk terhubung ke server demo.</string>
@@ -17,15 +18,19 @@
     <!-- Registrasi -->
     <string name="judul_daftar">Daftar Akun TernakKU</string>
     <string name="label_username">Username</string>
-    <string name="placeholder_username">Minimal 3 karakter, tanpa spasi</string>
+    <string name="placeholder_username">3–50 huruf/angka, tanpa spasi</string>
     <string name="label_konfirmasi_password">Konfirmasi Password</string>
     <string name="action_daftar">Daftar</string>
     <string name="action_ke_daftar">Belum punya akun? Daftar</string>
     <string name="action_ke_masuk">Sudah punya akun? Masuk</string>
     <string name="galat_username_wajib">Username wajib diisi</string>
     <string name="galat_username_minimal">Username minimal 3 karakter</string>
+    <string name="galat_username_terlalu_panjang">Username maksimal 50 karakter</string>
     <string name="galat_username_spasi">Username tidak boleh mengandung spasi</string>
-    <string name="galat_password_minimal">Password minimal 8 karakter</string>
+    <string name="galat_username_karakter">Username hanya boleh huruf dan angka</string>
+    <string name="galat_password_minimal">Password minimal 6 karakter</string>
+    <string name="galat_password_terlalu_panjang">Password maksimal 72 byte</string>
+    <string name="galat_password_spasi">Password tidak boleh hanya berisi spasi</string>
     <string name="galat_konfirmasi_wajib">Konfirmasi password wajib diisi</string>
     <string name="galat_konfirmasi_tidak_cocok">Password dan konfirmasi tidak sama</string>
     <string name="pesan_registrasi_berhasil">Registrasi berhasil. Silakan masuk.</string>
@@ -41,7 +46,7 @@
     <string name="label_harga">Harga</string>
     <string name="label_status">Status</string>
     <string name="placeholder_nama">Contoh: Sapi Limousin</string>
-    <string name="placeholder_jenis">Contoh: Sapi</string>
+    <string name="placeholder_jenis">Pilih jenis hewan</string>
     <string name="placeholder_harga">Contoh: 25000000</string>
     <string name="action_muat_ulang">Muat ulang</string>
     <string name="action_kembali">Kembali</string>
@@ -76,11 +81,17 @@
     <!-- Pesan & galat -->
     <string name="galat_email_wajib">Email wajib diisi</string>
     <string name="galat_email_tidak_valid">Format email tidak valid</string>
+    <string name="galat_email_terlalu_panjang">Email maksimal 254 karakter</string>
+    <string name="galat_email_domain">Email harus menggunakan Gmail, Yahoo, atau iCloud</string>
     <string name="galat_password_wajib">Password wajib diisi</string>
     <string name="galat_kredensial_salah">Email atau password salah</string>
     <string name="galat_nama_wajib">Nama wajib diisi</string>
+    <string name="galat_nama_terlalu_panjang">Nama maksimal 100 karakter</string>
+    <string name="galat_nama_karakter">Nama hanya boleh huruf, angka, dan spasi</string>
     <string name="galat_jenis_wajib">Jenis wajib diisi</string>
-    <string name="galat_harga_tidak_valid">Harga harus angka lebih dari 0</string>
+    <string name="galat_jenis_tidak_valid">Pilih jenis hewan dari daftar</string>
+    <string name="galat_harga_tidak_valid">Harga harus bilangan bulat 1 sampai 1.000.000.000</string>
+    <string name="galat_harga_terlalu_besar">Harga maksimal Rp1.000.000.000</string>
     <string name="galat_tanggal_tidak_valid">Tanggal tidak valid</string>
     <string name="pesan_gagal_jaringan">Tidak dapat terhubung ke server</string>
     <string name="pesan_gagal_server">Terjadi kesalahan pada server</string>
